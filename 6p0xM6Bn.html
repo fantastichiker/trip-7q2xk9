@@ -191,7 +191,53 @@
     <button id="btn-map" onclick="setMode('map')">🗺️ 可视化地图</button>
   </div>
 
-  <div id="view-list"></div>
+  <details class="culture" style="background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden;">
+    <summary style="display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font-size:14.5px;font-weight:700;color:var(--red);min-height:44px;list-style:none;">🎬 行前文化预热 · 书·电影·剧集（绑定行程点）<span style="margin-left:auto;font-size:11px;font-weight:400;color:var(--sub);">点击展开</span></summary>
+    <div style="padding:12px 16px 16px;border-top:1px solid var(--line);">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="flex:1 1 330px;min-width:0;background:var(--paper);border-radius:12px;padding:10px 12px;border:1px solid var(--line);">
+          <div style="font-size:13.5px;font-weight:700;color:var(--green);margin-bottom:6px;">🍁 波士顿段 9/25-28</div>
+          <div style="font-size:11px;color:var(--t-traffic);font-weight:700;margin:5px 0 2px;">🎬 电影</div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>心灵捕手</b> <span style="color:var(--sub);">→ 哈佛 / MIT / 查尔斯河</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>国家宝藏</b> <span style="color:var(--sub);">→ 老北教堂 · 自由之路（"one if by land"两盏灯）</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>城中大盗</b> <span style="color:var(--sub);">→ Charlestown · 宪法号 / 邦克山社区气质</span></div>
+          <div style="font-size:11px;color:var(--t-traffic);font-weight:700;margin:6px 0 2px;">📚 书</div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>约翰尼·特里梅因</b> <span style="color:var(--sub);">→ 茶党 / 自由之路全线（少年历史小说）</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>红字</b>（霍桑） <span style="color:var(--sub);">→ 清教徒波士顿 · MFA/Gardner 语境</span></div>
+          <div style="font-size:11px;color:var(--t-traffic);font-weight:700;margin:6px 0 2px;">📺 剧集 · 纪录片</div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>欢乐酒店 Cheers</b> <span style="color:var(--sub);">→ Back Bay · 城市文化符号</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>The Revolution</b>（历史频道） <span style="color:var(--sub);">→ 邦克山战役 / 波士顿围城</span></div>
+        </div>
+        <div style="flex:1 1 330px;min-width:0;background:var(--paper);border-radius:12px;padding:10px 12px;border:1px solid var(--line);">
+          <div style="font-size:13.5px;font-weight:700;color:var(--red);margin-bottom:6px;">🗽 纽约段 9/29-10/4</div>
+          <div style="font-size:11px;color:var(--t-food);font-weight:700;margin:5px 0 2px;">🎬 电影</div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>当哈利遇到莎莉</b> <span style="color:var(--sub);">→ Katz's（10/3 前看，店内有名场面餐桌）</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>曼哈顿</b>（伍迪·艾伦） <span style="color:var(--sub);">→ 中央公园 / 第五大道 / ToTR</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>华尔街</b> <span style="color:var(--sub);">→ 金融区 Citywalk（9/30）</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>布鲁克林</b> <span style="color:var(--sub);">→ 布鲁克林大桥 / DUMBO 日落</span></div>
+          <div style="font-size:11px;color:var(--t-food);font-weight:700;margin:6px 0 2px;">📺 剧集 · 美食节目</div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>麦瑟尔夫人</b> <span style="color:var(--sub);">→ 上西区 · AMNH / 中央公园</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>Somebody Feed Phil·纽约集</b> <span style="color:var(--sub);">→ Katz's / Zabar's 点单攻略</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>Bourdain·布鲁克林集</b> <span style="color:var(--sub);">→ 过桥前看 DUMBO 美食人文</span></div>
+          <div style="font-size:11px;color:var(--t-food);font-weight:700;margin:6px 0 2px;">📚 书 · 🎵 音乐</div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>麦田里的守望者</b> <span style="color:var(--sub);">→ AMNH / 中央公园湖（书中执念）</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>了不起的盖茨比</b> <span style="color:var(--sub);">→ ToTR 日落 · 爵士时代天际线</span></div>
+          <div style="font-size:12.5px;margin:2px 0;"><b>Hamilton 原声 / Bill Evans</b> <span style="color:var(--sub);">→ 剧院区 / Bemelmans Bar</span></div>
+        </div>
+      </div>
+      <div style="margin-top:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px;">
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:5px;">⏱ 建议观看节奏（跟着行程走）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--ink);">
+          <div style="flex:1 1 170px;min-width:0;background:#fff;border-radius:8px;padding:6px 9px;"><b style="color:var(--t-traffic);">行前 1-2 周</b><br>心灵捕手 / 国家宝藏 / 麦田里的守望者 —— 定下城市气质</div>
+          <div style="flex:1 1 170px;min-width:0;background:#fff;border-radius:8px;padding:6px 9px;"><b style="color:var(--t-traffic);">波士顿段前</b><br>城中大盗 / 约翰尼·特里梅因 —— 给 Charlestown 与自由之路加剧情</div>
+          <div style="flex:1 1 170px;min-width:0;background:#fff;border-radius:8px;padding:6px 9px;"><b style="color:var(--t-food);">纽约段前</b><br>当哈利遇到莎莉 / 华尔街 / 曼哈顿 —— 10/3 前补完 Katz's 场景</div>
+          <div style="flex:1 1 170px;min-width:0;background:#fff;border-radius:8px;padding:6px 9px;"><b style="color:var(--t-food);">路上 / 睡前</b><br>Hamilton 原声 / Bill Evans / 怪奇物语 S1 —— 衔接舞台剧与爵士夜</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+<div id="view-list"></div>
 
   <div id="view-map" class="hidden">
     <div class="map-tabs" id="map-tabs"></div>
