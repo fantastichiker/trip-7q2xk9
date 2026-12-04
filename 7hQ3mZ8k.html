@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v2026-12-04 osrm-walk -->
+<!-- v2026-12-04 osrm-halo -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -482,10 +482,15 @@ function initMap(){
     if (!r.geom || r.geom.length < 2) return;
     const line = r.geom.map(g => { const c = wgs2gcj(g[0], g[1]); return [c[0], c[1]]; });
     const car = r.mode === "打车";
-    const pl = L.polyline(line, {
-      color: car ? "#b8862b" : "#2f6f9f", weight: 3, opacity: car ? .6 : .55
+    // 白色描边打底：底图本身是彩色路网，单色细线会被道路色吞掉
+    const halo = L.polyline(line, {
+      color: "#ffffff", weight: 7.5, opacity: .9, lineCap: "round", lineJoin: "round"
     }).addTo(map);
-    segLayers.push({ pl, mode: r.mode });
+    const pl = L.polyline(line, {
+      color: car ? "#b8862b" : "#2f6f9f", weight: 3.4, opacity: .95,
+      lineCap: "round", lineJoin: "round"
+    }).addTo(map);
+    segLayers.push({ pl, halo, mode: r.mode });
     const mid = line[Math.floor(line.length / 2)];
     const segMk = L.marker(mid, {
       icon: L.divIcon({ className: "", iconSize: [0, 0],
