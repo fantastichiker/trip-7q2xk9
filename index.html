@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+<!-- v2026-12-04 双入口 -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,28 +13,26 @@
     min-height:100vh;
     display:flex;align-items:center;justify-content:center;
     color:#3a3a3a;
+    padding:24px 0;
   }
   .gate{
     background:#FFFEF9;
     border:1px solid #E3DCCB;
     border-radius:12px;
-    padding:48px 40px;
-    max-width:400px;
+    padding:44px 36px;
+    max-width:420px;
     width:90%;
     text-align:center;
     box-shadow:0 4px 24px rgba(0,0,0,0.06);
   }
-  .icon{font-size:48px;margin-bottom:16px}
+  .icon{font-size:44px;margin-bottom:14px}
   h1{
     font-size:20px;font-weight:600;color:#2f5d50;
     margin-bottom:8px;letter-spacing:1px;
   }
-  .sub{font-size:13px;color:#9a9384;margin-bottom:32px;line-height:1.6}
-  .input-row{
-    display:flex;gap:8px;margin-bottom:16px;
-  }
+  .sub{font-size:13px;color:#9a9384;margin-bottom:28px;line-height:1.6}
   input{
-    flex:1;
+    width:100%;
     padding:14px 16px;
     border:1.5px solid #D8CFBC;
     border-radius:8px;
@@ -44,6 +43,7 @@
     transition:border-color .2s;
     letter-spacing:4px;
     text-align:center;
+    margin-bottom:14px;
   }
   input:focus{border-color:#2f5d50}
   button{
@@ -63,41 +63,83 @@
   button:active{transform:scale(0.98)}
   .err{
     color:#b95837;font-size:13px;margin-top:12px;
-    min-height:18px;transition:opacity .2s;
+    min-height:18px;
   }
   .hint{
-    margin-top:24px;font-size:11px;color:#C9BFA8;
+    margin-top:22px;font-size:11px;color:#C9BFA8;
     line-height:1.6;
   }
+  /* 入口选择 */
+  .picker{display:none}
+  .picker.on{display:block}
+  .pick{
+    display:block;
+    text-align:left;
+    background:#FBF8F0;
+    border:1px solid #E3DCCB;
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    text-decoration:none;
+    color:inherit;
+    transition:border-color .18s, background .18s, transform .12s;
+  }
+  .pick:hover{border-color:#2f5d50;background:#FFFDF6}
+  .pick:active{transform:scale(0.99)}
+  .pick .t{font-size:15px;font-weight:600;color:#2f5d50;margin-bottom:5px}
+  .pick .d{font-size:12px;color:#9a9384;line-height:1.55}
+  .back{display:inline-block;margin-top:6px;font-size:12px;color:#b0a893;cursor:pointer;background:none;border:none;width:auto;padding:6px 10px;letter-spacing:0}
 </style>
 </head>
 <body>
 <div class="gate">
   <div class="icon">🗺️</div>
-  <h1>锵锵五人行 · 美东行程</h1>
-  <p class="sub">请输入访问口令以查看行程详情<br>口令仅在本设备本次会话内有效</p>
-  <div class="input-row">
+
+  <div id="gateView">
+    <h1>行程手册 · 访问验证</h1>
+    <p class="sub">请输入访问口令以查看行程<br>口令仅在本设备本次会话内有效</p>
     <input type="password" id="pwd" placeholder="请输入口令" maxlength="12" autocomplete="off">
+    <button id="enter" type="button">进入</button>
+    <div class="err" id="err"></div>
+    <p class="hint">行程含个人住宿与出行信息，请勿分享口令或链接</p>
   </div>
-  <button id="enter" type="button">进入行程</button>
-  <div class="err" id="err"></div>
-  <p class="hint">行程含个人住宿与出行信息，请勿分享口令或链接</p>
+
+  <div id="pickView" class="picker">
+    <h1>选择行程</h1>
+    <p class="sub">两本手册各自独立，可分别打开</p>
+    <a class="pick" href="6p0xM6Bn.html">
+      <div class="t">锵锵五人行 · 美东</div>
+      <div class="d">多日跨城 · 波士顿 / 纽约 · 含离线底图与逐日时间轴</div>
+    </a>
+    <a class="pick" href="7hQ3mZ8k.html">
+      <div class="t">北京一日游</div>
+      <div class="d">单日 7 站 · 真实路网折线 · 咖啡备选与闭馆提醒</div>
+    </a>
+    <button class="back" id="back" type="button">返回</button>
+  </div>
 </div>
+
 <script>
   // 口令以 SHA-256 哈希存储，源码不含明文
   const HASH="d83f9ae7abfa668540fdc6aaf912f92156b09775e1fd68903284a9c42bdaac61";
-  const TARGET="6p0xM6Bn.html";
+  const KEY="trip_auth";
+
   async function sha256Hex(s){
     const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
     return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  }
+  function showPicker(){
+    document.getElementById("gateView").style.display="none";
+    document.getElementById("err").textContent="";
+    document.getElementById("pickView").classList.add("on");
   }
   async function check(){
     const v=document.getElementById("pwd").value.trim();
     const err=document.getElementById("err");
     const h=await sha256Hex(v);
     if(h===HASH){
-      sessionStorage.setItem("trip_auth","1");
-      window.location.href=TARGET;
+      sessionStorage.setItem(KEY,"1");
+      showPicker();
     }else{
       err.textContent="口令不正确，请重试";
       document.getElementById("pwd").value="";
@@ -105,14 +147,16 @@
     }
   }
   document.getElementById("enter").addEventListener("click",check);
-  document.getElementById("pwd").addEventListener("keydown",e=>{
-    if(e.key==="Enter")check();
+  document.getElementById("pwd").addEventListener("keydown",e=>{ if(e.key==="Enter")check(); });
+  document.getElementById("back").addEventListener("click",()=>{
+    document.getElementById("pickView").classList.remove("on");
+    document.getElementById("gateView").style.display="block";
+    document.getElementById("pwd").focus();
   });
-  // 已验证则直接进入
-  if(sessionStorage.getItem("trip_auth")==="1"){
-    window.location.href=TARGET;
-  }
-  document.getElementById("pwd").focus();
+
+  // 本会话已验证：直接进选择页，不再重复输入
+  if(sessionStorage.getItem(KEY)==="1"){ showPicker(); }
+  else{ document.getElementById("pwd").focus(); }
 </script>
 </body>
 </html>
