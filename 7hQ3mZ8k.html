@@ -151,6 +151,19 @@
     text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:999px;
     padding:6px 11px;min-height:32px;}
   .guidebar a:active{background:#f3ece1;}
+  /* 打印/PDF：去掉浮层与吸顶栏，地图整块不折页 */
+  @media print{
+    .guidebar{display:none!important;}
+    #sheet{display:none!important;}
+    .chips{display:none!important;}
+    body{background:#fff;}
+    .wrap{padding-top:0!important;}
+    .mapbox{position:static!important;break-inside:avoid;page-break-inside:avoid;}
+    #map{height:340px!important;min-height:0!important;}
+    .stop{break-inside:avoid;page-break-inside:avoid;}
+    .sec{break-inside:avoid;}
+    @page{margin:12mm 10mm;}
+  }
 </style>
 </head>
 <body>
